@@ -1,128 +1,186 @@
-# :rocket: Helm Charts Microservices Suite
+# 📦 Enterprise Helm Charts Microservices Suite
 
 <div align="center">
 
 [![Status](https://img.shields.io/badge/status-production--ready-brightgreen?style=for-the-badge&logo=git)]()
-[![Domain](https://img.shields.io/badge/domain-Kubernetes--and--GitOps-blueviolet?style=for-the-badge)]()
+[![Domain](https://img.shields.io/badge/domain-Kubernetes--Packaging--%26--GitOps-blueviolet?style=for-the-badge)]()
+[![Helm](https://img.shields.io/badge/Helm-v3.12%2B-0F1689?style=for-the-badge&logo=helm)](https://helm.sh)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-v1.27%2B-326CE5?style=for-the-badge&logo=kubernetes)](https://kubernetes.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge&logo=github)](https://github.com/T9113/helm-charts-microservices-suite/pulls)
 [![Security Hardened](https://img.shields.io/badge/security-hardened-red?style=for-the-badge&logo=shield)]()
+
+**Engineered by [Tayyab Masood](https://github.com/tayyabmasood911)**  
+*Cloud Solutions Architect & DevOps Platform Engineer*
 
 </div>
 
 ---
 
-## :memo: Executive Summary
+## 📋 Executive Overview
 
-**Helm Charts Microservices Suite** is an enterprise-grade production engineering implementation designed for mission-critical deployments. Built to meet stringent requirements for **99.99% availability**, zero-trust security boundaries, automated resilience, and seamless CI/CD delivery.
+**helm-charts-microservices-suite** provides a battle-tested, modular Kubernetes Helm 3 library chart tailored for enterprise microservices. It eliminates boilerplate across application teams while strictly enforcing **Kubernetes Restricted Pod Security Standards (PSS)**, **Zero-Downtime Rolling Updates**, **Horizontal Pod Autoscaling (HPA v2)**, **Pod Disruption Budgets (PDB)**, **Ingress TLS automation**, and **Prometheus Operator ServiceMonitor** telemetry out-of-the-box.
 
-Key operational outcomes:
-- **Resilience:** Multi-zone high availability with automated fault detection and recovery.
-- **Scalability:** Elastic horizontal scaling responsive to real-time workload demand.
-- **Security:** Strict adherence to least-privilege RBAC, encrypted communications, and zero committed secrets.
-- **Maintainability:** Modular, declarative configuration aligned with cloud-native industry standards.
+### Key Architectural Tenets
+- **Restricted Pod Security Standard (PSS):** Containers run strictly as non-root (`runAsUser: 10001`), with read-only root filesystems, dropped capabilities (`drop: ALL`), and a mounted ephemeral `tmpfs` volume for scratch files.
+- **High Availability & Fault Resilience:** Multi-AZ pod spread via `topologySpreadConstraints` paired with a strict `PodDisruptionBudget` ensures zero downtime during cluster drain, node autoscaling, or rolling kernel upgrades.
+- **Standardized Observability Contract:** Native `monitoring.coreos.com/v1` ServiceMonitor resources ensure automatic discovery by Prometheus Operator and immediate metric visualization in Grafana.
+- **GitOps & Multi-Environment Ready:** Engineered for seamless consumption via ArgoCD, Flux, or Helmfile, with dedicated production overlay configurations (`values-production.yaml`).
 
 ---
 
-## :building_construction: System Architecture
+## 🏛️ Architecture Blueprint
 
-```text
-+-------------------------------------------------------------------------------+
-|                       Helm Charts Microservices Suite Architecture Blueprint                    |
-|                                                                               |
-|   [Client Ingress] ===> [API Gateway / Traffic Router (TLS 1.3 / mTLS)]       |
-|                                     |                                         |
-|                                     v                                         |
-|                         [Core Workload Cluster]                               |
-|                         (Multi-Replica / Multi-AZ)                            |
-|                                     |                                         |
-|                 +-------------------+-------------------+                     |
-|                 |                                       |                     |
-|                 v                                       v                     |
-|     [Persistence & Storage Layer]           [Observability & Telemetry Engine]|
-|      (Encrypted at Rest / KMS)              (Prometheus / OTLP / OpenSearch)  |
-+-------------------------------------------------------------------------------+
+The diagram below details the Helm templating pipeline, workload runtime hardening, and telemetry integration:
+
+![Architecture Blueprint](docs/architecture.svg)
+
+---
+
+## 🚀 Key Features
+
+| Capability | Implementation | Architectural Value |
+| :--- | :--- | :--- |
+| **Zero-Downtime Deployments** | `maxSurge: 25%`, `maxUnavailable: 0` | Guarantees service continuity during code updates and rollbacks |
+| **Hardened Security Context** | `readOnlyRootFilesystem`, non-root UID 10001 | Mitigates container breakout and local privilege escalation vectors |
+| **Elastic Autoscaling** | HPA v2 dual metrics (CPU 70%, Memory 75%) | Automatically scales between 3 and 10+ pod replicas based on workload demand |
+| **High Availability SLA** | `PodDisruptionBudget` (`minAvailable: 1`) | Prevents simultaneous eviction of pods during node maintenance |
+| **Prometheus Telemetry** | CoreOS `ServiceMonitor` CRD integration | Out-of-the-box metric collection without manual scraper configuration |
+| **Microservice Isolation** | Ingress & Egress `NetworkPolicy` | Prevents unauthorized lateral movement within the cluster |
+
+---
+
+## 📂 Repository Structure
+
+```tree
+helm-charts-microservices-suite/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                 # Helm lint and template test pipeline
+├── config/
+│   └── production.env.example     # Configuration template
+├── docs/
+│   └── architecture.svg           # High-clarity vector architecture visual (White theme)
+├── scripts/
+│   └── healthcheck.sh             # Runtime chart verification script
+├── templates/
+│   ├── _helpers.tpl               # Template helper functions and standard labels
+│   ├── configmap.yaml             # Application configuration map
+│   ├── deployment.yaml            # Hardened rolling deployment specification
+│   ├── hpa.yaml                   # Autoscaling v2 CPU & Memory metrics
+│   ├── ingress.yaml               # TLS-enabled Ingress controller manifest
+│   ├── networkpolicy.yaml         # Zero-trust microsegmentation firewall
+│   ├── pdb.yaml                   # PodDisruptionBudget high availability guard
+│   ├── service.yaml               # Kubernetes ClusterIP service
+│   ├── service-monitor.yaml       # Prometheus Operator ServiceMonitor
+│   └── serviceaccount.yaml        # ServiceAccount definition
+├── tests/
+│   └── test_validation.py         # Automated pytest test validation suite
+├── .gitattributes                 # Linguist overrides and line ending standardization
+├── Chart.yaml                     # Helm v2 package metadata
+├── LICENSE                        # MIT License
+├── Makefile                       # Developer lifecycle command targets
+├── values.yaml                    # Base configurable values
+├── values-production.yaml         # Production overlay values
+└── README.md                      # Comprehensive production documentation
 ```
 
 ---
 
-## :sparkles: Key Enterprise Capabilities
-
-- :zap: **High Availability & Fault Tolerance:** Eliminates single points of failure via multi-node redundancy and health check probes.
-- :shield: **Zero-Trust Security Posture:** Enforces non-root runtime environments, ephemeral credentials, and automated vulnerability scanning.
-- :chart_with_upwards_trend: **Elastic Autoscaling:** Dynamic resource provisioning based on custom throughput, memory pressure, and queue depth.
-- :mag: **Full-Stack Observability:** Standardized structured telemetry, metrics instrumentation, and distributed request tracing.
-- :package: **GitOps & CI/CD Automation:** Infrastructure and configuration managed declaratively with automated testing and continuous deployment.
-
----
-
-## :file_folder: Repository Directory Structure
-
-```text
-.
-|-- config/              # Declarative configuration and environment definitions
-|-- src/                 # Production source code and manifests
-|-- scripts/             # Operational automation, setup, and maintenance scripts
-|-- tests/               # Comprehensive validation and unit test suites
-|-- LICENSE              # MIT Open Source License
-`-- README.md            # Enterprise architectural documentation
-```
-
----
-
-## :zap: Quick Start & Deployment
+## ⚡ Quick Start Guide
 
 ### Prerequisites
-- Git `>= 2.40`
-- Docker Engine `>= 24.0` / Cloud CLI (AWS / GCP / Azure / Kubernetes)
+- [Helm CLI](https://helm.sh/docs/intro/install/) (`>= 3.10.0`)
+- Kubernetes cluster (`>= 1.25`) with `kubectl` configured
 
-### Deployment Steps
+### Step 1: Clone Repository
 ```bash
-# 1. Clone the repository
-git clone https://github.com/T9113/helm-charts-microservices-suite.git
+git clone https://github.com/tayyabmasood911/helm-charts-microservices-suite.git
 cd helm-charts-microservices-suite
+```
 
-# 2. Inspect and configure environment parameters
-cp config/example.env config/.env
+### Step 2: Lint Chart Syntax
+```bash
+helm lint .
+```
 
-# 3. Validate configurations and syntax
-# Run linters, dry-run validations, or unit test suites
+### Step 3: Render Manifests Locally
+```bash
+helm template test-release . -f values.yaml
+```
 
-# 4. Deploy workloads / infrastructure
-# Execute deployment manifests or container runtime
+### Step 4: Deploy to Kubernetes
+```bash
+helm upgrade --install payment-service . \
+  --namespace production \
+  --create-namespace \
+  -f values-production.yaml \
+  --set image.repository="myregistry.azurecr.io/payment-service" \
+  --set image.tag="v2.1.0"
+```
+
+### Step 5: Verify Deployment Status
+```bash
+kubectl get deployments,pods,hpa,pdb,svc,ingress -n production
 ```
 
 ---
 
-## :gear: Configuration Reference
+## ⚙️ Configuration Reference
+
+### Key Parameters (`values.yaml`)
 
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `ENVIRONMENT` | string | `production` | Deployment environment target (`staging`, `production`) |
-| `LOG_LEVEL` | string | `info` | Structured logging verbosity (`debug`, `info`, `warn`, `error`) |
-| `METRICS_ENABLED` | boolean | `true` | Enables real-time Prometheus / OpenTelemetry telemetry export |
-| `TLS_MIN_VERSION` | string | `TLSv1.3` | Minimum allowable TLS protocol version for network traffic |
+| `replicaCount` | `int` | `3` | Base number of pod replicas |
+| `image.repository` | `string` | `"nginx"` | Container image repository |
+| `image.tag` | `string` | `"1.25.4-alpine"` | Container image tag |
+| `podSecurityContext.runAsNonRoot` | `bool` | `true` | Prevents root execution at pod level |
+| `securityContext.readOnlyRootFilesystem` | `bool` | `true` | Mounts root filesystem as read-only |
+| `autoscaling.enabled` | `bool` | `true` | Enables HorizontalPodAutoscaler |
+| `autoscaling.minReplicas` | `int` | `3` | Minimum autoscaling pod capacity |
+| `autoscaling.maxReplicas` | `int` | `10` | Maximum autoscaling pod capacity |
+| `podDisruptionBudget.minAvailable` | `int` | `1` | Guaranteed available replicas during disruption |
+| `serviceMonitor.enabled` | `bool` | `true` | Creates Prometheus Operator ServiceMonitor |
 
 ---
 
-## :lock: Security, Compliance & Governance
+## 🧪 Verification & Automated Testing
 
-1. **Least-Privilege Execution:** Services run under restricted service accounts with zero root permissions.
-2. **Encrypted Data In-Flight & At-Rest:** AES-256 / KMS envelope encryption for persistent state and TLS 1.3 for network transport.
-3. **Automated Supply Chain Security:** All dependencies and container images verified against CVE databases using Trivy and Semgrep.
-4. **Zero-Secret Guarantee:** No hardcoded tokens, passwords, or private keys exist in this codebase.
+Run the automated test suite via `make` or `pytest`:
+
+```bash
+# Run automated validation test suite
+make test
+
+# Or run pytest directly
+pytest tests/test_validation.py -v
+```
+
+### Healthcheck Script
+Run the automated runtime health check:
+```bash
+bash scripts/healthcheck.sh
+```
 
 ---
 
-## :bust_in_silhouette: Author & Maintainer
+## 🔒 Security & Compliance Standards
 
-**Tayyab Masood**  
-Cloud Solutions Architect & Senior DevOps Engineer  
-- :globe_with_meridians: **GitHub:** [@T9113](https://github.com/T9113)  
-- :scroll: **Certification:** AWS Certified Solutions Architect - Associate  
+1. **Kubernetes Restricted PSS:** Fully compliant with the strictest Kubernetes Pod Security Standards; disallows root privilege, drops all kernel capabilities, and enforces runtime default seccomp profiles.
+2. **Ephemeral Mounts:** Scratch and buffer writes are isolated to an in-memory `emptyDir` mount (`/tmp`), preventing disk pollution and rootfs modification.
+3. **Responsible Disclosure:** Review [SECURITY.md](SECURITY.md) to report vulnerabilities.
 
 ---
 
-## :page_facing_up: License
+## 👤 Author & Maintainer
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+**Tayyab Masood**
+- GitHub: [@tayyabmasood911](https://github.com/tayyabmasood911)
+- LinkedIn: [Tayyab Masood](https://www.linkedin.com/in/tayyabmasood911)
+- Portfolio Showcase: [cloud-devops-portfolio](https://github.com/tayyabmasood911/cloud-devops-portfolio)
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

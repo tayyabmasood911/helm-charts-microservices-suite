@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" style="background:#ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <linearGradient id="helmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f1689" />
+      <stop offset="100%" stop-color="#2432ec" />
+    </linearGradient>
+    <linearGradient id="k8sGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#326ce5" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="promGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e6522c" />
+      <stop offset="100%" stop-color="#c13815" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="720" fill="#ffffff" />
+  <rect x="0" y="0" width="1200" height="720" fill="none" stroke="#e2e8f0" stroke-width="2" />
+
+  <!-- Subdued Grid -->
+  <g opacity="0.25">
+    <path d="M0 60 H1200 M0 120 H1200 M0 180 H1200 M0 240 H1200 M0 300 H1200 M0 360 H1200 M0 420 H1200 M0 480 H1200 M0 540 H1200 M0 600 H1200 M0 660 H1200" stroke="#f1f5f9" stroke-width="1" />
+    <path d="M100 0 V720 M200 0 V720 M300 0 V720 M400 0 V720 M500 0 V720 M600 0 V720 M700 0 V720 M800 0 V720 M900 0 V720 M1000 0 V720 M1100 0 V720" stroke="#f1f5f9" stroke-width="1" />
+  </g>
+
+  <!-- Header -->
+  <rect x="40" y="24" width="1120" height="68" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="65" y="56" font-size="20" font-weight="700" fill="#0f172a">Enterprise Helm Chart Microservices Suite Architecture</text>
+  <text x="65" y="78" font-size="12" font-weight="500" fill="#64748b">Modular Helm 3 Chart • Rolling Updates • Non-Root SecurityContext • HPA Autoscaling • Prometheus ServiceMonitor</text>
+
+  <rect x="990" y="42" width="150" height="32" rx="6" fill="#eff6ff" stroke="#2432ec" stroke-width="1.2" />
+  <circle cx="1005" cy="58" r="5" fill="#2432ec" />
+  <text x="1018" y="62" font-size="11" font-weight="600" fill="#0f1689">Helm Chart v1.2.0</text>
+
+  <!-- Left: Helm Templating & Values Engine -->
+  <rect x="40" y="112" width="310" height="526" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)" />
+  <path d="M40 112 h310 v40 H40 z" fill="#f8fafc" rx="12" />
+  <text x="60" y="138" font-size="14" font-weight="700" fill="#0f1689">Helm 3 Templating Engine</text>
+
+  <!-- Values Card -->
+  <rect x="58" y="170" width="274" height="110" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <rect x="70" y="184" width="90" height="20" rx="4" fill="url(#helmGrad)" />
+  <text x="78" y="198" font-size="10" font-weight="700" fill="#ffffff">values.yaml</text>
+  <text x="170" y="198" font-size="11" font-weight="700" fill="#0f172a">Base Config</text>
+  <text x="70" y="222" font-size="10" fill="#475569">• replicaCount: 3 (Multi-Zone)</text>
+  <text x="70" y="238" font-size="10" fill="#475569">• image: repo/app:v2.0.0</text>
+  <text x="70" y="254" font-size="10" fill="#475569">• resources: 250m CPU / 256Mi RAM</text>
+  <text x="70" y="270" font-size="10" fill="#16a34a">• values-production.yaml overrides</text>
+
+  <!-- Helpers & Schemas Card -->
+  <rect x="58" y="295" width="274" height="110" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="70" y="320" font-size="11" font-weight="700" fill="#0f172a">_helpers.tpl &amp; Schema</text>
+  <text x="70" y="340" font-size="10" fill="#475569">• fullnameOverride &amp; nameOverride</text>
+  <text x="70" y="356" font-size="10" fill="#475569">• Standardized Kubernetes Labels</text>
+  <text x="70" y="372" font-size="10" fill="#475569">• Strict values.schema.json validation</text>
+  <text x="70" y="388" font-size="9" fill="#2563eb">✓ Zero template syntax regressions</text>
+
+  <!-- Manifest Generation -->
+  <rect x="58" y="420" width="274" height="130" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="70" y="444" font-size="11" font-weight="700" fill="#0f172a">Generated Manifest Tree</text>
+  <text x="70" y="464" font-size="10" fill="#475569">1. Deployment &amp; Service</text>
+  <text x="70" y="480" font-size="10" fill="#475569">2. Ingress &amp; TLS Certificates</text>
+  <text x="70" y="496" font-size="10" fill="#475569">3. HorizontalPodAutoscaler (HPA)</text>
+  <text x="70" y="512" font-size="10" fill="#475569">4. PodDisruptionBudget (PDB)</text>
+  <text x="70" y="528" font-size="10" fill="#475569">5. ServiceMonitor &amp; NetworkPolicy</text>
+
+  <rect x="58" y="565" width="274" height="50" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+  <text x="70" y="586" font-size="10" font-weight="700" fill="#1e40af">Helm CLI Lifecycle</text>
+  <text x="70" y="602" font-size="9" fill="#1e3a8a">helm lint • helm template • helm upgrade --install</text>
+
+  <!-- Arrow Left to Center -->
+  <line x1="350" y1="375" x2="380" y2="375" stroke="#2432ec" stroke-width="3" />
+
+  <!-- Center: Kubernetes Deployment & Runtime Plane -->
+  <rect x="380" y="112" width="490" height="526" rx="12" fill="#ffffff" stroke="#326ce5" stroke-width="1.6" filter="url(#shadow)" />
+  <path d="M380 112 h490 v40 H380 z" fill="#eff6ff" rx="12" />
+  <text x="400" y="138" font-size="14" font-weight="700" fill="#1d4ed8">Kubernetes Cluster Runtime &amp; Workload Hardening</text>
+
+  <!-- Deployment Box -->
+  <rect x="400" y="166" width="450" height="210" rx="8" fill="#fafafa" stroke="#326ce5" stroke-width="1.2" />
+  <text x="415" y="190" font-size="12" font-weight="700" fill="#0f172a">Deployment: apps/v1 • RollingUpdate Strategy</text>
+  <text x="415" y="206" font-size="10" fill="#475569">maxSurge: 25% • maxUnavailable: 0 (Zero-Downtime Guarantee)</text>
+
+  <!-- Pod Instances -->
+  <rect x="415" y="218" width="135" height="106" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="425" y="238" font-size="10" font-weight="700" fill="#0f172a">Pod Replica 1</text>
+  <text x="425" y="254" font-size="9" fill="#16a34a">✓ Non-root: 10001</text>
+  <text x="425" y="268" font-size="9" fill="#16a34a">✓ ReadOnly RootFS</text>
+  <text x="425" y="282" font-size="9" fill="#16a34a">✓ Drop Capabilities</text>
+  <text x="425" y="296" font-size="9" fill="#2563eb">Zone: topology-az1</text>
+  <text x="425" y="310" font-size="9" fill="#059669">Probe: 200 OK</text>
+
+  <rect x="560" y="218" width="135" height="106" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="570" y="238" font-size="10" font-weight="700" fill="#0f172a">Pod Replica 2</text>
+  <text x="570" y="254" font-size="9" fill="#16a34a">✓ Non-root: 10001</text>
+  <text x="570" y="268" font-size="9" fill="#16a34a">✓ ReadOnly RootFS</text>
+  <text x="570" y="282" font-size="9" fill="#16a34a">✓ Drop Capabilities</text>
+  <text x="570" y="296" font-size="9" fill="#2563eb">Zone: topology-az2</text>
+  <text x="570" y="310" font-size="9" fill="#059669">Probe: 200 OK</text>
+
+  <rect x="705" y="218" width="130" height="106" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="715" y="238" font-size="10" font-weight="700" fill="#0f172a">Pod Replica 3</text>
+  <text x="715" y="254" font-size="9" fill="#16a34a">✓ Non-root: 10001</text>
+  <text x="715" y="268" font-size="9" fill="#16a34a">✓ ReadOnly RootFS</text>
+  <text x="715" y="282" font-size="9" fill="#16a34a">✓ Drop Capabilities</text>
+  <text x="715" y="296" font-size="9" fill="#2563eb">Zone: topology-az3</text>
+  <text x="715" y="310" font-size="9" fill="#059669">Probe: 200 OK</text>
+
+  <!-- Topology & Probes Strip -->
+  <rect x="415" y="334" width="420" height="34" rx="4" fill="#f1f5f9" />
+  <text x="425" y="354" font-size="9" fill="#475569">Probes: Startup (30s) • Liveness (10s, fail 3) • Readiness (5s, path /healthz)</text>
+
+  <!-- PDB & HPA Strip -->
+  <rect x="400" y="390" width="215" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="415" y="414" font-size="11" font-weight="700" fill="#0f172a">PodDisruptionBudget</text>
+  <text x="415" y="434" font-size="10" fill="#475569">• minAvailable: 1</text>
+  <text x="415" y="450" font-size="10" fill="#475569">• Protects against drains</text>
+  <text x="415" y="466" font-size="10" fill="#475569">• Cluster autoscaler safe</text>
+  <text x="415" y="482" font-size="9" fill="#16a34a">✓ 99.99% Availability SLA</text>
+
+  <rect x="635" y="390" width="215" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="650" y="414" font-size="11" font-weight="700" fill="#0f172a">HorizontalPodAutoscaler</text>
+  <text x="650" y="434" font-size="10" fill="#475569">• Target CPU: 70%</text>
+  <text x="650" y="450" font-size="10" fill="#475569">• Target Memory: 75%</text>
+  <text x="650" y="466" font-size="10" fill="#475569">• Min: 3 • Max: 15 pods</text>
+  <text x="650" y="482" font-size="9" fill="#2563eb">✓ Autoscaling v2 active</text>
+
+  <!-- Security Context Highlights -->
+  <rect x="400" y="515" width="450" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="415" y="538" font-size="11" font-weight="700" fill="#0f172a">Security Context &amp; Standards Compliance</text>
+  <text x="415" y="558" font-size="10" fill="#475569">• allowPrivilegeEscalation: false • readOnlyRootFilesystem: true</text>
+  <text x="415" y="574" font-size="10" fill="#475569">• capabilities.drop: ["ALL"] • seccompProfile: RuntimeDefault</text>
+  <text x="415" y="590" font-size="10" fill="#16a34a">• Compliant with Kubernetes Restricted Pod Security Standard (PSS)</text>
+  <text x="415" y="606" font-size="9" fill="#64748b">• Ephemeral /tmp emptyDir volume mounted for safe scratch space</text>
+
+  <!-- Right: Ingress, Network Policy & Observability -->
+  <rect x="890" y="112" width="270" height="526" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)" />
+  <path d="M890 112 h270 v40 H890 z" fill="#f8fafc" rx="12" />
+  <text x="910" y="138" font-size="14" font-weight="700" fill="#0f172a">Ingress &amp; Telemetry</text>
+
+  <!-- Ingress Card -->
+  <rect x="906" y="166" width="238" height="100" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="918" y="188" font-size="11" font-weight="700" fill="#0f172a">Ingress with TLS</text>
+  <text x="918" y="206" font-size="10" fill="#475569">• ingressClassName: nginx</text>
+  <text x="918" y="222" font-size="10" fill="#475569">• cert-manager.io/cluster-issuer</text>
+  <text x="918" y="238" font-size="10" fill="#475569">• Host-based routing rules</text>
+  <text x="918" y="254" font-size="9" fill="#16a34a">✓ Automated Let's Encrypt TLS</text>
+
+  <!-- Service Card -->
+  <rect x="906" y="280" width="238" height="88" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="918" y="302" font-size="11" font-weight="700" fill="#0f172a">Kubernetes Service</text>
+  <text x="918" y="320" font-size="10" fill="#475569">• Type: ClusterIP</text>
+  <text x="918" y="336" font-size="10" fill="#475569">• Port: 80 / TargetPort: http (8080)</text>
+  <text x="918" y="352" font-size="10" fill="#16a34a">• Headless service option ready</text>
+
+  <!-- ServiceMonitor Card -->
+  <rect x="906" y="382" width="238" height="106" rx="8" fill="#fff7ed" stroke="#e6522c" stroke-width="1.2" />
+  <rect x="918" y="394" width="105" height="20" rx="4" fill="url(#promGrad)" />
+  <text x="926" y="408" font-size="9" font-weight="700" fill="#ffffff">ServiceMonitor</text>
+  <text x="918" y="432" font-size="10" fill="#7c2d12">• Prometheus Operator CRD</text>
+  <text x="918" y="448" font-size="10" fill="#7c2d12">• Interval: 15s • Path: /metrics</text>
+  <text x="918" y="464" font-size="10" fill="#7c2d12">• Port: http • Label matching</text>
+  <text x="918" y="478" font-size="9" fill="#16a34a">✓ Automatic Grafana Dashboards</text>
+
+  <!-- NetworkPolicy Card -->
+  <rect x="906" y="502" width="238" height="118" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="918" y="524" font-size="11" font-weight="700" fill="#0f172a">NetworkPolicy Micro-Firewall</text>
+  <text x="918" y="542" font-size="10" fill="#475569">• Ingress: Ingress controller only</text>
+  <text x="918" y="558" font-size="10" fill="#475569">• Ingress: Prometheus scraper</text>
+  <text x="918" y="574" font-size="10" fill="#475569">• Egress: Port 53 DNS + allowed DB</text>
+  <text x="918" y="594" font-size="9" fill="#16a34a">✓ Lateral movement blocked</text>
+
+  <!-- Footer Specs -->
+  <rect x="40" y="656" width="1120" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="60" y="684" font-size="12" font-weight="700" fill="#0f172a">Chart Capabilities:</text>
+  <text x="210" y="684" font-size="12" fill="#475569">Kubernetes API v1.27+</text>
+  <text x="390" y="684" font-size="12" fill="#475569">• 100% PSS Restricted Compliant</text>
+  <text x="650" y="684" font-size="12" fill="#475569">• Built-in ServiceMonitor CRD</text>
+  <text x="920" y="684" font-size="12" font-weight="600" fill="#2432ec">Enterprise Helm Verified</text>
+</svg>

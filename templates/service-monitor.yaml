@@ -1,11 +1,21 @@
+{{- if .Values.serviceMonitor.enabled }}
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
   name: {{ include "microservice.fullname" . }}
+  {{- if .Values.serviceMonitor.namespace }}
+  namespace: {{ .Values.serviceMonitor.namespace }}
+  {{- end }}
+  labels:
+    {{- include "microservice.labels" . | nindent 4 }}
+    release: prometheus
 spec:
   selector:
     matchLabels:
-      app: {{ include "microservice.name" . }}
+      {{- include "microservice.selectorLabels" . | nindent 6 }}
   endpoints:
-  - port: metrics
-    interval: 15s
+    - port: {{ .Values.serviceMonitor.port | default "http" }}
+      path: {{ .Values.serviceMonitor.path | default "/metrics" }}
+      interval: {{ .Values.serviceMonitor.interval | default "15s" }}
+      scrapeTimeout: {{ .Values.serviceMonitor.scrapeTimeout | default "10s" }}
+{{- end }}

@@ -1,6 +1,19 @@
 apiVersion: v2
 name: microservice
-description: Enterprise generic Helm chart for containerized workloads
+description: Enterprise-grade Kubernetes Helm Chart for production microservice architectures
 type: application
-version: 1.0.0
-appVersion: "1.0.0"
+version: 1.2.0
+appVersion: "2.0.0"
+keywords:
+  - microservice
+  - kubernetes
+  - production
+  - high-availability
+  - prometheus
+home: https://github.com/tayyabmasood911/helm-charts-microservices-suite
+sources:
+  - https://github.com/tayyabmasood911/helm-charts-microservices-suite
+maintainers:
+  - name: Tayyab Masood
+    email: tayyabmasood911@gmail.com
+    url: https://github.com/tayyabmasood911
