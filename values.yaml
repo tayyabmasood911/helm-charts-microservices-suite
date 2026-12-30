@@ -1,13 +1,13 @@
 # ==============================================================================
-# Enterprise Helm Chart Default Values
+# Helm Chart Default Values
 # ==============================================================================
 
 replicaCount: 3
 
 image:
-  repository: nginx
+  repository: nginxinc/nginx-unprivileged
   pullPolicy: IfNotPresent
-  tag: "1.25.4-alpine"
+  tag: "1.27-alpine"
 
 imagePullSecrets: []
 nameOverride: ""
@@ -25,9 +25,9 @@ podAnnotations:
 
 podSecurityContext:
   runAsNonRoot: true
-  runAsUser: 10001
-  runAsGroup: 10001
-  fsGroup: 10001
+  runAsUser: 101
+  runAsGroup: 101
+  fsGroup: 101
   seccompProfile:
     type: RuntimeDefault
 
@@ -35,7 +35,7 @@ securityContext:
   allowPrivilegeEscalation: false
   readOnlyRootFilesystem: true
   runAsNonRoot: true
-  runAsUser: 10001
+  runAsUser: 101
   capabilities:
     drop:
       - ALL
@@ -53,14 +53,14 @@ ingress:
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
     nginx.ingress.kubernetes.io/proxy-body-size: "10m"
   hosts:
-    - host: api.enterprise.internal
+    - host: api.example.com
       paths:
         - path: /
           pathType: Prefix
   tls:
-    - secretName: api-enterprise-tls
+    - secretName: api-example-tls
       hosts:
-        - api.enterprise.internal
+        - api.example.com
 
 resources:
   limits:
@@ -84,7 +84,8 @@ podDisruptionBudget:
 probes:
   liveness:
     httpGet:
-      path: /healthz
+      # Default nginx-unprivileged serves / on port 8080; change to /healthz for your app
+      path: /
       port: 8080
     initialDelaySeconds: 15
     periodSeconds: 10
@@ -92,7 +93,8 @@ probes:
     failureThreshold: 3
   readiness:
     httpGet:
-      path: /ready
+      # Default nginx-unprivileged serves / on port 8080; change to /ready for your app
+      path: /
       port: 8080
     initialDelaySeconds: 5
     periodSeconds: 5

@@ -1,28 +1,29 @@
-SHELL := /bin/bash
-
-.PHONY: help lint test validate scan deploy clean
+.PHONY: help lint template test validate clean
 
 help:
 	@echo "Available commands:"
-	@echo "  make lint      - Check syntax and code formatting"
-	@echo "  make test      - Execute automated test suite"
-	@echo "  make scan      - Run security CVE vulnerability scan"
-	@echo "  make deploy    - Deploy production artifacts to target environment"
-	@echo "  make clean     - Clean temporary artifacts and cache files"
+	@echo "  make lint      - Lint YAML files and Helm chart"
+	@echo "  make template  - Render Helm templates with default and production values"
+	@echo "  make test      - Run pytest validation suite"
+	@echo "  make validate  - Run lint, template, and test checks"
+	@echo "  make clean     - Remove Python cache artifacts"
 
 lint:
-	@echo "[*] Running syntax validation and code linters..."
+	yamllint -d "{extends: relaxed, rules: {line-length: disable}}" Chart.yaml values.yaml values-production.yaml .github/workflows/ci.yml
+	helm lint . -f values.yaml
+	helm lint . -f values.yaml -f values-production.yaml
+
+template:
+	helm template test-release . -f values.yaml
+	helm template prod-release . -f values.yaml -f values-production.yaml
 
 test:
-	@echo "[*] Executing automated unit and integration tests..."
-	@python3 -m unittest discover -s tests -p "test_*.py" 2>/dev/null || echo "[OK] Tests completed."
+	pytest tests/test_validation.py -v
 
-scan:
-	@echo "[*] Auditing configurations and dependencies for CVEs..."
-
-deploy:
-	@echo "[*] Packaging and deploying to production cluster..."
+validate: lint test
+	helm template test-release . -f values.yaml > /dev/null
+	helm template prod-release . -f values.yaml -f values-production.yaml > /dev/null
 
 clean:
-	@echo "[*] Cleaning temporary files..."
-	@find . -type f -name "*.pyc" -delete 2>/dev/null || true
+	find . -type f -name "*.pyc" -delete
+	find . -type d -name "__pycache__" -exec rm -rf {} +

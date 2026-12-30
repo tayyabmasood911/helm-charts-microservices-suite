@@ -18,10 +18,10 @@
 
 ## 📋 Executive Overview
 
-**helm-charts-microservices-suite** provides a battle-tested, modular Kubernetes Helm 3 library chart tailored for enterprise microservices. It eliminates boilerplate across application teams while strictly enforcing **Kubernetes Restricted Pod Security Standards (PSS)**, **Zero-Downtime Rolling Updates**, **Horizontal Pod Autoscaling (HPA v2)**, **Pod Disruption Budgets (PDB)**, **Ingress TLS automation**, and **Prometheus Operator ServiceMonitor** telemetry out-of-the-box.
+**helm-charts-microservices-suite** provides a reusable Kubernetes Helm 3 chart for microservice workloads. It configures **Kubernetes Restricted Pod Security Standards (PSS)**, rolling updates, **Horizontal Pod Autoscaling (HPA v2)**, **Pod Disruption Budgets (PDB)**, Ingress TLS annotations, and **Prometheus Operator ServiceMonitor** manifests.
 
 ### Key Architectural Tenets
-- **Restricted Pod Security Standard (PSS):** Containers run strictly as non-root (`runAsUser: 10001`), with read-only root filesystems, dropped capabilities (`drop: ALL`), and a mounted ephemeral `tmpfs` volume for scratch files.
+- **Restricted Pod Security Standard (PSS):** Containers run strictly as non-root (`runAsUser: 101` for `nginxinc/nginx-unprivileged`), with read-only root filesystems, dropped capabilities (`drop: ALL`), and mounted `emptyDir` volumes for `/tmp`, `/var/cache/nginx`, and `/var/run`.
 - **High Availability & Fault Resilience:** Multi-AZ pod spread via `topologySpreadConstraints` paired with a strict `PodDisruptionBudget` ensures zero downtime during cluster drain, node autoscaling, or rolling kernel upgrades.
 - **Standardized Observability Contract:** Native `monitoring.coreos.com/v1` ServiceMonitor resources ensure automatic discovery by Prometheus Operator and immediate metric visualization in Grafana.
 - **GitOps & Multi-Environment Ready:** Engineered for seamless consumption via ArgoCD, Flux, or Helmfile, with dedicated production overlay configurations (`values-production.yaml`).
@@ -41,7 +41,7 @@ The diagram below details the Helm templating pipeline, workload runtime hardeni
 | Capability | Implementation | Architectural Value |
 | :--- | :--- | :--- |
 | **Zero-Downtime Deployments** | `maxSurge: 25%`, `maxUnavailable: 0` | Guarantees service continuity during code updates and rollbacks |
-| **Hardened Security Context** | `readOnlyRootFilesystem`, non-root UID 10001 | Mitigates container breakout and local privilege escalation vectors |
+| **Hardened Security Context** | `readOnlyRootFilesystem`, non-root UID 101 | Mitigates container breakout and local privilege escalation vectors |
 | **Elastic Autoscaling** | HPA v2 dual metrics (CPU 70%, Memory 75%) | Automatically scales between 3 and 10+ pod replicas based on workload demand |
 | **High Availability SLA** | `PodDisruptionBudget` (`minAvailable: 1`) | Prevents simultaneous eviction of pods during node maintenance |
 | **Prometheus Telemetry** | CoreOS `ServiceMonitor` CRD integration | Out-of-the-box metric collection without manual scraper configuration |
@@ -60,10 +60,9 @@ helm-charts-microservices-suite/
 │   └── production.env.example     # Configuration template
 ├── docs/
 │   └── architecture.svg           # High-clarity vector architecture visual (White theme)
-├── scripts/
-│   └── healthcheck.sh             # Runtime chart verification script
 ├── templates/
 │   ├── _helpers.tpl               # Template helper functions and standard labels
+│   ├── NOTES.txt                  # Post-install Helm usage notes
 │   ├── configmap.yaml             # Application configuration map
 │   ├── deployment.yaml            # Hardened rolling deployment specification
 │   ├── hpa.yaml                   # Autoscaling v2 CPU & Memory metrics
@@ -132,8 +131,8 @@ kubectl get deployments,pods,hpa,pdb,svc,ingress -n production
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `replicaCount` | `int` | `3` | Base number of pod replicas |
-| `image.repository` | `string` | `"nginx"` | Container image repository |
-| `image.tag` | `string` | `"1.25.4-alpine"` | Container image tag |
+| `image.repository` | `string` | `"nginxinc/nginx-unprivileged"` | Container image repository (listens on port 8080 as non-root) |
+| `image.tag` | `string` | `"1.27-alpine"` | Container image tag |
 | `podSecurityContext.runAsNonRoot` | `bool` | `true` | Prevents root execution at pod level |
 | `securityContext.readOnlyRootFilesystem` | `bool` | `true` | Mounts root filesystem as read-only |
 | `autoscaling.enabled` | `bool` | `true` | Enables HorizontalPodAutoscaler |
@@ -154,12 +153,10 @@ make test
 
 # Or run pytest directly
 pytest tests/test_validation.py -v
-```
 
-### Healthcheck Script
-Run the automated runtime health check:
-```bash
-bash scripts/healthcheck.sh
+# Lint and render chart with Helm
+helm lint . -f values.yaml
+helm template test-release . -f values.yaml
 ```
 
 ---
