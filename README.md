@@ -2,7 +2,6 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/status-production--ready-brightgreen?style=for-the-badge&logo=git)]()
 [![Domain](https://img.shields.io/badge/domain-Kubernetes--Packaging--%26--GitOps-blueviolet?style=for-the-badge)]()
 [![Helm](https://img.shields.io/badge/Helm-v3.12%2B-0F1689?style=for-the-badge&logo=helm)](https://helm.sh)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-v1.27%2B-326CE5?style=for-the-badge&logo=kubernetes)](https://kubernetes.io)
